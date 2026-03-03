@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONVITE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Waiting+for+the+Sunrise&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BOTÃO INICIAL -->
+<section id="intro">
+  <button id="start-loading" class="trigger-btn pulse">
+    <img src="coracao.svg" alt="Iniciar">
+  </button>
+</section>
+
+<!-- LOADER -->
+<div id="loader" class="hidden">
+  <div class="loader-content">
+   <img src="coracao.svg" alt="Iniciar" class="loader-heart">
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+    <span id="percent">0%</span>
+    <p id="loading-text" class="loading-text">INICIANDO...</p>
+  </div>
+</div>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<section id="main-content" class="hidden">
+  <h1>Te trouxe um presente. Aceita?</h1>
+  <div class="choice-buttons">
+    <button id="btn-sim" class="choice-btn">SIM</button>
+    <button id="btn-nao" class="choice-btn">NÃO</button>
+  </div>
+</section>
+
+
+
+
+
+<script src="scripts.js"></script>
+</body>
+</html>

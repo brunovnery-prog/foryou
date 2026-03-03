@@ -1,0 +1,290 @@
+:root {
+  --accent: #C42524;
+  --text: #C42524;
+  --bg: #f1d8d8;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* FONTES */
+.archivo-black-regular { font-family: "Archivo Black", sans-serif; }
+.waiting-for-the-sunrise-regular { font-family: "Waiting for the Sunrise", cursive; }
+
+/* BODY */
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Waiting for the Sunrise', cursive;
+}
+
+/* SEÇÕES */
+section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* FUNDO */
+#intro, #loader, #main-content, #slide-content {
+  background: var(--bg);
+}
+
+/* LOADER */
+#loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* BOTÃO INICIAL */
+.trigger-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trigger-btn img {
+  width: 120px;
+  height: auto;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* PULSO */
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.pulse {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* LOADER CONTENT */
+.loader-content {
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+  color: var(--text);
+}
+
+.loader-heart {
+  width: clamp(40px, 8vw, 90px);
+}
+
+.progress-bar {
+  height: 6px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+#percent {
+  font-size: 2rem;
+  opacity: 0.8;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.loading-text {
+  margin-top: 15px;
+  opacity: 0.85;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+/* ===== BOTÕES DE ESCOLHA ===== */
+.choice-buttons {
+  position: relative;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 300px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ESTILO COMUM DOS BOTÕES */
+.choice-btn {
+  padding: 8px 30px;
+  font-family: 'Waiting for the Sunrise', cursive;
+  font-size: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--accent);
+  background: transparent;
+  transition: transform 0.2s ease, opacity 0.2s ease,
+              box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.choice-btn:hover {
+  transform: scale(1.05);
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(196,37,36,0.6);
+}
+
+.choice-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 5px rgba(196,37,36,0.5);
+}
+
+/* BOTÃO NÃO MÓVEL */
+.choice-btn.moveable {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: top 0.3s ease, left 0.3s ease;
+}
+
+.final-image {
+  width: 180px;
+  max-width: 30%;
+  height: auto;
+  margin-top: 20px;
+}
+
+/* =============================
+   SLIDE INTERATIVO (botão "Sim")
+============================= */
+
+/* Container visível do slide */
+.slide-wrapper {
+  width: 100%;
+  max-width: 600px;       /* ajuste largura do slide */
+  height: 400px;          /* altura fixa do slide */
+  margin: 0 auto;         /* centraliza horizontalmente */
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+
+  /* centraliza vertical e horizontalmente os slides */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inner que desliza horizontalmente */
+.slide-inner {
+  display: flex;
+  transition: transform 0.5s ease-in-out; /* animação suave */
+  width: 500%;          /* 5 slides x 100% */
+  height: 100%;         /* ocupa toda altura do container */
+}
+
+/* Cada slide */
+.slide {
+  flex: 0 0 100%;        /* ocupa toda largura do container */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* centraliza verticalmente */
+  text-align: center;
+  height: 100%;           /* ocupa toda altura do container */
+}
+
+/* Imagem do slide */
+.slide-image {
+  max-width: 80%;        /* ajuste largura máxima */
+  max-height: 70%;       /* altura máxima em relação ao slide */
+  width: auto;           /* mantém proporção */
+  height: auto;
+  margin-bottom: 10px;   /* espaço para legenda */
+}
+
+/* Texto do slide */
+.slide-text {
+  font-size: 1.2em;
+  text-align: center;
+  color: var(--accent);   /* usa cor principal do tema */
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 500px) {
+  .slide-wrapper {
+    height: 300px;        /* altura menor em telas pequenas */
+  }
+  .slide-image {
+    max-width: 95%;
+    max-height: 60%;
+  }
+  .slide-text {
+    font-size: 1em;
+  }
+}
+
+
+
+
+/* RESPONSIVO */
+@media (max-width: 480px) {
+
+  .loader-content { 
+    max-width: 260px; 
+  }
+
+  .choice-buttons {
+    flex-direction: column;
+    height: auto;
+    gap: 15px;
+  }
+
+  #btn-sim { 
+    display: block; 
+    margin-bottom: 10px; 
+  }
+
+  .choice-btn { 
+    padding: 6px 25px; 
+    font-size: 0.9rem; 
+  }
+
+  #percent { 
+    font-size: 1.6rem; 
+  }
+
+  .carousel {
+    max-width: 90%;
+  }
+
+  .slide {
+    font-size: 1.1rem;
+  }
+}
