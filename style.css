@@ -182,20 +182,38 @@ section {
 }
 
 /* =============================
+   H1 Responsivo do #main-content
+============================= */
+#main-content h1 {
+  font-family: 'Waiting for the Sunrise', cursive;
+  text-align: center;
+  color: var(--accent);
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  margin: 20px 0;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+@media (max-width: 400px) {
+  #main-content h1 {
+    font-size: clamp(1.2rem, 6vw, 1.4rem);
+    margin: 15px 0;
+  }
+}
+
+/* =============================
    SLIDE INTERATIVO (botão "Sim")
 ============================= */
 
 /* Container visível do slide */
 .slide-wrapper {
   width: 100%;
-  max-width: 600px;       /* ajuste largura do slide */
-  height: 400px;          /* altura fixa do slide */
-  margin: 0 auto;         /* centraliza horizontalmente */
+  max-width: 600px;
+  height: 400px;
+  margin: 0 auto;
   overflow: hidden;
   cursor: pointer;
   position: relative;
-
-  /* centraliza vertical e horizontalmente os slides */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -204,42 +222,42 @@ section {
 /* Inner que desliza horizontalmente */
 .slide-inner {
   display: flex;
-  transition: transform 0.5s ease-in-out; /* animação suave */
-  width: 500%;          /* 5 slides x 100% */
-  height: 100%;         /* ocupa toda altura do container */
+  transition: transform 0.5s ease-in-out;
+  width: 500%; /* 5 slides x 100% */
+  height: 100%;
 }
 
 /* Cada slide */
 .slide {
-  flex: 0 0 100%;        /* ocupa toda largura do container */
+  flex: 0 0 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* centraliza verticalmente */
+  justify-content: center;
   text-align: center;
-  height: 100%;           /* ocupa toda altura do container */
+  height: 100%;
 }
 
 /* Imagem do slide */
 .slide-image {
-  max-width: 80%;        /* ajuste largura máxima */
-  max-height: 70%;       /* altura máxima em relação ao slide */
-  width: auto;           /* mantém proporção */
+  max-width: 80%;
+  max-height: 70%;
+  width: auto;
   height: auto;
-  margin-bottom: 10px;   /* espaço para legenda */
+  margin-bottom: 10px;
 }
 
 /* Texto do slide */
 .slide-text {
   font-size: 1.2em;
   text-align: center;
-  color: var(--accent);   /* usa cor principal do tema */
+  color: var(--accent);
 }
 
 /* Responsividade para telas pequenas */
 @media (max-width: 500px) {
   .slide-wrapper {
-    height: 300px;        /* altura menor em telas pequenas */
+    height: 300px;
   }
   .slide-image {
     max-width: 95%;
@@ -250,10 +268,9 @@ section {
   }
 }
 
-
-
-
-/* RESPONSIVO */
+/* =============================
+   RESPONSIVO GERAL
+============================= */
 @media (max-width: 480px) {
 
   .loader-content { 
