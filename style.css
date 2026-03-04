@@ -188,15 +188,17 @@ section {
   font-family: 'Waiting for the Sunrise', cursive;
   text-align: center;
   color: var(--accent);
-  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-size: clamp(1.2rem, 5vw, 3rem);  /* fonte fluida para todas telas */
   margin: 20px 0;
-  line-height: 1.2;
+  line-height: 1.3;
+  max-width: 90%;
+  width: 100%;
   word-wrap: break-word;
 }
 
 @media (max-width: 400px) {
   #main-content h1 {
-    font-size: clamp(1.2rem, 6vw, 1.4rem);
+    font-size: clamp(1rem, 6vw, 1.8rem); /* mínimo e máximo ajustados */
     margin: 15px 0;
   }
 }
